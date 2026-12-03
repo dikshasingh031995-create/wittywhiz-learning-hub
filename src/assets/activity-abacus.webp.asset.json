@@ -6,6 +6,6 @@
   "r2_key": "a/v1/6053fa91-4f70-4a9a-a0ea-739ed5235f62/05710185-4a31-4502-a027-b1837c1154fd/activity-abacus.webp",
   "original_filename": "activity-abacus.webp",
   "size": 17738,
-  "content_type": "image/webp",
+  "content_type": "<img src="/src/assets/activity-abacus.webp" alt="Abacus" />",
   "created_at": "2026-12-03T05:30:19Z"
 }

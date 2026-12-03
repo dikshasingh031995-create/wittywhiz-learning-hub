@@ -1,17 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowRight,
-  Box,
-  Calculator,
-  Hash,
-  PenLine,
-  Phone,
-  Puzzle,
-  Sparkles,
-  Volume2,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight, Phone, Sparkles } from "lucide-react";
 
+import abacusImg from "@/assets/activity-abacus.webp.asset.json";
+import handwritingImg from "@/assets/activity-handwriting.webp.asset.json";
+import mathsImg from "@/assets/activity-maths.webp.asset.json";
+import pronunciationImg from "@/assets/activity-pronunciation.webp.asset.json";
+import puzzlesImg from "@/assets/activity-puzzles.webp.asset.json";
+import rubiksImg from "@/assets/activity-rubiks.webp.asset.json";
 import logo from "@/assets/wittywhiz-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { PHONE_DISPLAY, PHONE_HREF, pageMeta } from "@/lib/site";
@@ -26,19 +21,14 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const SKILLS: { name: string; text: string; icon: LucideIcon; color: string }[] = [
-  { name: "Abacus", text: "Number sense and focus.", icon: Hash, color: "bg-skill-abacus" },
-  { name: "Maths", text: "Accuracy and problem solving.", icon: Calculator, color: "bg-skill-maths" },
-  { name: "Puzzles", text: "Logic and patience.", icon: Puzzle, color: "bg-skill-puzzles" },
-  { name: "Rubik Cube", text: "Patterns and spatial skill.", icon: Box, color: "bg-skill-rubik" },
-  { name: "Handwriting", text: "Neat expression.", icon: PenLine, color: "bg-skill-handwriting" },
-  {
-    name: "Pronunciation",
-    text: "Clear speech practice.",
-    icon: Volume2,
-    color: "bg-skill-pronunciation",
-  },
-];
+const SKILLS = [
+  { name: "Abacus", text: "Number sense and focus.", image: abacusImg.url },
+  { name: "Maths", text: "Accuracy and problem solving.", image: mathsImg.url },
+  { name: "Puzzles", text: "Logic and patience.", image: puzzlesImg.url },
+  { name: "Rubik Cube", text: "Patterns and spatial skill.", image: rubiksImg.url },
+  { name: "Handwriting", text: "Neat expression.", image: handwritingImg.url },
+  { name: "Pronunciation", text: "Clear speech practice.", image: pronunciationImg.url },
+] as const;
 
 const CALLOUTS = [
   { label: "Focus", dot: "bg-skill-maths", pos: "left-0 top-2 md:top-6" },
@@ -155,15 +145,18 @@ function Index() {
         className="page-shell grid grid-cols-1 gap-4 py-4 sm:grid-cols-2 lg:grid-cols-3"
       >
         {SKILLS.map((s) => (
-          <article key={s.name} className="surface-card flex items-center gap-4 p-4">
-            <span
-              className={`inline-flex size-11 shrink-0 items-center justify-center rounded-xl text-primary-foreground ${s.color}`}
-            >
-              <s.icon className="size-5" />
-            </span>
-            <div className="min-w-0">
-              <h3 className="text-lg leading-tight font-bold text-foreground">{s.name}</h3>
-              <p className="text-sm text-muted-foreground">{s.text}</p>
+          <article key={s.name} className="surface-card overflow-hidden">
+            <img
+              src={s.image}
+              alt={`${s.name} learning illustration`}
+              width={800}
+              height={800}
+              loading="lazy"
+              className="aspect-[2/1] w-full border-b border-border object-cover"
+            />
+            <div className="p-4">
+              <h3 className="text-xl leading-tight font-bold text-foreground">{s.name}</h3>
+              <p className="mt-0.5 text-[0.95rem] text-muted-foreground">{s.text}</p>
             </div>
           </article>
         ))}

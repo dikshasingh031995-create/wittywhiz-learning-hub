@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Shared header and footer live in `src/components/site-header.tsx` / `site-footer.tsx` and are rendered once in `src/routes/__root.tsx` — why: every page shares the same navigation.
+- Each nav item is its own route file under `src/routes/` with its own `head()` built by `pageMeta()` in `src/lib/site.ts` — why: per-page titles and share text.
+- Contact details (phone) come only from `src/lib/site.ts` — why: one place to change them.
+- Page copy is supplied by the owner and kept verbatim; do not paraphrase or add claims — why: owner requirement.
+- Colours, fonts, shadows and the `surface-card` / `page-shell` utilities are tokens in `src/styles.css`; buttons use the `cta` and `pill` variants — why: one consistent look.
+- The logo is a Lovable asset pointer in `src/assets/`; `public/favicon.png` is a resized copy — why: no binaries in the repo beyond the favicon.

@@ -1,13 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Phone, Sparkles } from "lucide-react";
-
-import abacusImg from "@/assets/activity-abacus.webp.asset.json";
-import handwritingImg from "@/assets/activity-handwriting.webp.asset.json";
-import mathsImg from "@/assets/activity-maths.webp.asset.json";
-import pronunciationImg from "@/assets/activity-pronunciation.webp.asset.json";
-import puzzlesImg from "@/assets/activity-puzzles.webp.asset.json";
-import rubiksImg from "@/assets/activity-rubiks.webp.asset.json";
-import logo from "@/assets/wittywhiz-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { PHONE_DISPLAY, PHONE_HREF, pageMeta } from "@/lib/site";
 
@@ -22,12 +14,36 @@ export const Route = createFileRoute("/")({
 });
 
 const SKILLS = [
-  { name: "Abacus", text: "Number sense and focus.", image: abacusImg.url },
-  { name: "Maths", text: "Accuracy and problem solving.", image: mathsImg.url },
-  { name: "Puzzles", text: "Logic and patience.", image: puzzlesImg.url },
-  { name: "Rubik Cube", text: "Patterns and spatial skill.", image: rubiksImg.url },
-  { name: "Handwriting", text: "Neat expression.", image: handwritingImg.url },
-  { name: "Pronunciation", text: "Clear speech practice.", image: pronunciationImg.url },
+  {
+    name: "Abacus",
+    text: "Number sense and focus.",
+    image: "/activity-abacus.webp",
+  },
+  {
+    name: "Maths",
+    text: "Accuracy and problem solving.",
+    image: "/activity-maths.webp",
+  },
+  {
+    name: "Puzzles",
+    text: "Logic and patience.",
+    image: "/activity-puzzles.webp",
+  },
+  {
+    name: "Rubik Cube",
+    text: "Patterns and spatial skill.",
+    image: "/activity-rubiks.webp",
+  },
+  {
+    name: "Handwriting",
+    text: "Neat expression.",
+    image: "/activity-handwriting.webp",
+  },
+  {
+    name: "Pronunciation",
+    text: "Clear speech practice.",
+    image: "/activity-pronunciation.webp",
+  },
 ] as const;
 
 const CALLOUTS = [
@@ -95,7 +111,7 @@ function Index() {
         <div className="relative mx-auto w-full max-w-md lg:max-w-lg">
           <div className="bg-gradient-halo mx-6 rounded-[50%] border border-border px-6 py-8 shadow-soft md:mx-10 md:px-10">
             <img
-              src={logo.url}
+              src="/favicon.png"
               alt="Brain Upliftment — Focus, Confidence, Concentration, Creativity. A brain-shaped tree above a meditating figure, with Abacus, Maths, Rubik Cube, Handwriting, Pronunciation and Puzzle Solving."
               width={500}
               height={500}
